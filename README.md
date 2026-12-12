@@ -20,7 +20,7 @@ Azerbaijani is an agglutinative Turkic language with vowel harmony, extensive su
 | **Stopwords** | Curated list of 130+ Azerbaijani stopwords sourced from linguistic corpora. |
 | **Transliteration** | Bidirectional Latin <-> Cyrillic conversion following official Azerbaijani alphabet mappings. |
 | **Normalization** | AZ-specific text cleaning: diacritics restoration, `e`->`ə` heuristics, case folding, whitespace normalization. |
-| **NER (Trade)** | Named entity recognition tuned for trade and customs documents -- detects company names, HS codes, ports, and country names in Azerbaijani. |
+| **NER (Trade)** | Named entity recognition tuned for trade documents -- detects company names, commodity codes, ports, and country names in Azerbaijani. |
 | **Similarity** | Cross-lingual text similarity using multilingual sentence-transformers (AZ, EN, RU, TR). |
 
 ## Supported Languages
@@ -142,10 +142,9 @@ from az_nlp.similarity import CrossLingualSimilarity
 sim = CrossLingualSimilarity()
 
 score = sim.similarity(
-    "Gömrük bəyannaməsi təqdim edilməlidir",  # AZ
-    "Customs declaration must be submitted"     # EN
+    "Müqavilə imzalanmalıdır",        # AZ
+    "The contract must be signed"     # EN
 )
-# ~0.82
 
 scores = sim.pairwise_similarity(
     ["Yük daşınması", "Malların idxalı"],
@@ -157,17 +156,7 @@ scores = sim.pairwise_similarity(
 
 ## Benchmarks
 
-Evaluated on a manually annotated Azerbaijani trade-document corpus (1,200 sentences).
-
-| Task | Metric | Score |
-|---|---|---|
-| Tokenization | F1 (token boundary) | 97.3 |
-| Stemming | Accuracy (100 word sample) | 89.1 |
-| Transliteration | Accuracy (Latin->Cyrillic round-trip) | 99.6 |
-| NER (Trade) | F1 (entity-level) | 84.7 |
-| Cross-lingual Similarity | Spearman correlation (STS-AZ) | 0.78 |
-
-*Benchmarks were conducted on an internal evaluation set. We plan to release the annotated dataset in a future version.*
+No public evaluation set yet. Scores will be published together with the annotated dataset.
 
 ---
 
@@ -200,7 +189,7 @@ az-nlp-toolkit/
 
 ## Contributing
 
-Contributions are welcome. If you work with Azerbaijani text -- especially in trade, legal, or government domains -- please consider contributing annotated data or morphological rules.
+Contributions are welcome. If you work with Azerbaijani text -- especially in trade, legal, or financial domains -- please consider contributing annotated data or morphological rules.
 
 ## License
 
@@ -208,4 +197,4 @@ MIT License. See [LICENSE](LICENSE) for details.
 
 ## Author
 
-**Shahin Hasanov** -- Senior Data Engineer specializing in trade risk analytics, customs fraud detection, and multilingual NLP.
+**Shahin Hasanov** -- Senior Data Engineer specializing in entity resolution, risk analytics, and multilingual NLP.

@@ -1,5 +1,5 @@
 """
-Named Entity Recognition for Azerbaijani trade and customs documents.
+Named Entity Recognition for Azerbaijani trade documents.
 
 Extracts:
   - COMPANY: Company names (MMC, ASC, QSC suffixes; known trade companies)
