@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+### Changed
+- README benchmark figures from an unreleased internal set were removed and
+  replaced with results on a small public evaluation set
+  (`benchmarks/eval_data/`, `benchmarks/evaluate.py`). README usage examples now
+  show the outputs the current code returns, with known issues noted.
+
 ## [0.3.0] - 2026-01-20
 ### Added
 - Named entity recognition for trade documents (COMPANY, HS_CODE, PORT, COUNTRY)

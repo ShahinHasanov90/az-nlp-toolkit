@@ -1,0 +1,25 @@
+{"text": "Azərİxrac MMC tərəfindən HS 0802.12 kodu ilə Bakı limanından Türkiyəyə mal göndərilib.", "entities": [["Azərİxrac MMC", "COMPANY"], ["0802.12", "HS_CODE"], ["Bakı limanı", "PORT"], ["Türkiyə", "COUNTRY"]]}
+{"text": "Xəzər Logistika MMC Gürcüstandan 1200 ton sement idxal edib.", "entities": [["Xəzər Logistika MMC", "COMPANY"], ["Gürcüstan", "COUNTRY"]]}
+{"text": "Yük Ələt limanında gömrük yoxlamasından keçdi.", "entities": [["Ələt limanı", "PORT"]]}
+{"text": "Mal Çin istehsalıdır və HS 8471.30.00 koduna aiddir.", "entities": [["Çin", "COUNTRY"], ["8471.30.00", "HS_CODE"]]}
+{"text": "Şərq Ticarət ASC Rusiyadan taxıl alır.", "entities": [["Şərq Ticarət ASC", "COMPANY"], ["Rusiya", "COUNTRY"]]}
+{"text": "Qazaxıstan və Özbəkistan istiqamətində tranzit daşımalar artıb.", "entities": [["Qazaxıstan", "COUNTRY"], ["Özbəkistan", "COUNTRY"]]}
+{"text": "Atlas Nəqliyyat şirkəti Poti limanı vasitəsilə konteyner göndərdi.", "entities": [["Atlas Nəqliyyat", "COMPANY"], ["Poti limanı", "PORT"]]}
+{"text": "Bəyannamədə 2709 mövqeyi üzrə xam neft göstərilib.", "entities": [["2709", "HS_CODE"]]}
+{"text": "Göndərici Almaniya, alıcı isə Azərbaycan şirkətidir.", "entities": [["Almaniya", "COUNTRY"], ["Azərbaycan", "COUNTRY"]]}
+{"text": "Dəmir Yol Servis QSC-nin yükü Astara limanına çatdı.", "entities": [["Dəmir Yol Servis QSC", "COMPANY"], ["Astara limanı", "PORT"]]}
+{"text": "İrandan gələn meyvə partiyası 0805.10 kodu ilə rəsmiləşdirildi.", "entities": [["İran", "COUNTRY"], ["0805.10", "HS_CODE"]]}
+{"text": "Silk Road Cargo Ukraynaya 3 konteyner taxıl ixrac edib.", "entities": [["Silk Road Cargo", "COMPANY"], ["Ukrayna", "COUNTRY"]]}
+{"text": "Malların mənşə ölkəsi Hindistan olaraq bəyan edilib.", "entities": [["Hindistan", "COUNTRY"]]}
+{"text": "Səngəçal terminalından Ceyhan limanına neft nəql olunur.", "entities": [["Səngəçal terminalı", "PORT"], ["Ceyhan limanı", "PORT"]]}
+{"text": "Gəncə Aqro MMC 0702.00 kodlu pomidorları Rusiyaya ixrac etdi.", "entities": [["Gəncə Aqro MMC", "COMPANY"], ["0702.00", "HS_CODE"], ["Rusiya", "COUNTRY"]]}
+{"text": "Yük Batumi limanında boşaldılıb Gürcüstan ərazisindən keçəcək.", "entities": [["Batumi limanı", "PORT"], ["Gürcüstan", "COUNTRY"]]}
+{"text": "Qafqaz İnşaat MMC İtaliyadan avadanlıq gətirib.", "entities": [["Qafqaz İnşaat MMC", "COMPANY"], ["İtaliya", "COUNTRY"]]}
+{"text": "Türkmənistan sərhədində 8703.23 kodlu avtomobillər saxlanılıb.", "entities": [["Türkmənistan", "COUNTRY"], ["8703.23", "HS_CODE"]]}
+{"text": "Bakı Beynəlxalq Dəniz Ticarət Limanı yeni terminal açıb.", "entities": [["Bakı Beynəlxalq Dəniz Ticarət Limanı", "PORT"]]}
+{"text": "Odlar Yurdu Trade şirkəti Yaponiyadan elektronika sifariş verib.", "entities": [["Odlar Yurdu Trade", "COMPANY"], ["Yaponiya", "COUNTRY"]]}
+{"text": "Nur Tekstil ASC-nin 6109.10 kodlu məhsulları Polşaya göndərildi.", "entities": [["Nur Tekstil ASC", "COMPANY"], ["6109.10", "HS_CODE"], ["Polşa", "COUNTRY"]]}
+{"text": "Kulevi terminalı vasitəsilə Qazaxıstan neftinin tranziti həyata keçirilir.", "entities": [["Kulevi terminalı", "PORT"], ["Qazaxıstan", "COUNTRY"]]}
+{"text": "Birləşmiş Ərəb Əmirliklərindən gələn qızıl 7108.12 kodu ilə bəyan edilib.", "entities": [["Birləşmiş Ərəb Əmirlikləri", "COUNTRY"], ["7108.12", "HS_CODE"]]}
+{"text": "Cənub Enerji MMC Lənkəran limanı üzərindən İrana elektrik avadanlığı göndərir.", "entities": [["Cənub Enerji MMC", "COMPANY"], ["Lənkəran limanı", "PORT"], ["İran", "COUNTRY"]]}
+{"text": "Bu partiya 1 yanvar 2025-ci il tarixində Fransadan idxal olunub.", "entities": [["Fransa", "COUNTRY"]]}

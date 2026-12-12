@@ -55,7 +55,8 @@ tok = AzTokenizer()
 
 text = "Bakı şəh. daxilində 1.5 mln. manat dəyərində yük daşınıb."
 tokens = tok.tokenize(text)
-# ['Bakı', 'şəh.', 'daxilində', '1.5', 'mln.', 'manat', 'dəyərində', 'yük', 'daşınıb', '.']
+# ['Bakı', 'şəh.', 'daxilində', '1.5', 'mln.', 'manat', 'dəyərində', 'yük', 'daşınıb.']
+# Known issue: the sentence-final period is currently kept on the last word.
 
 sentences = tok.sent_tokenize("Sifariş qəbul edildi. Göndərmə sabah olacaq.")
 # ['Sifariş qəbul edildi.', 'Göndərmə sabah olacaq.']
@@ -69,7 +70,7 @@ from az_nlp.stemmer import AzStemmer
 stemmer = AzStemmer()
 
 stemmer.stem("kitablardan")   # 'kitab'  (kitab + lar + dan)
-stemmer.stem("evlərində")     # 'ev'     (ev + lər + in + də)
+stemmer.stem("evlərində")     # 'evlər'  (known issue: expected 'ev' = ev + lər + in + də)
 stemmer.stem("işçilərin")     # 'işçi'   (işçi + lər + in)
 stemmer.stem("göndərməlidir") # 'göndər' (göndər +məli + dir)
 ```
@@ -97,7 +98,9 @@ from az_nlp.transliterate import AzTransliterator
 tr = AzTransliterator()
 
 tr.to_cyrillic("Azərbaycan Respublikası")
-# 'Азәрбајҹан Республикасы'
+# 'Азәрбайҹан Республикасы'
+# Known issue: the official Azerbaijani Cyrillic alphabet uses Ј for Y and Ҝ for G
+# ('Азәрбајҹан'); the current mapping uses Й and Г, and maps both G and Q to Г.
 
 tr.to_latin("Бакы шәһәри")
 # 'Bakı şəhəri'
@@ -114,7 +117,7 @@ norm.normalize("AZƏRBAYCAN  respublikası")
 # 'azərbaycan respublikası'
 
 norm.normalize("Azerbaycan", restore_diacritics=True)
-# 'Azərbaycan'
+# 'azərbaycan'
 ```
 
 ### NER for Trade Documents
@@ -128,10 +131,10 @@ text = "Azərİxrac MMC tərəfindən HS 0802.12 kodu ilə Bakı limanından Tü
 entities = ner.extract(text)
 # [
 #   {'text': 'Azərİxrac MMC', 'label': 'COMPANY', 'start': 0, 'end': 13},
-#   {'text': '0802.12', 'label': 'HS_CODE', 'start': 30, 'end': 37},
-#   {'text': 'Bakı limanı', 'label': 'PORT', 'start': 47, 'end': 58},
-#   {'text': 'Türkiyə', 'label': 'COUNTRY', 'start': 62, 'end': 69},
+#   {'text': '0802.12', 'label': 'HS_CODE', 'start': 28, 'end': 35},
+#   {'text': 'Bakı limanından', 'label': 'PORT', 'start': 45, 'end': 60},
 # ]
+# Known issue: inflected country names ('Türkiyəyə') are not detected yet.
 ```
 
 ### Cross-Lingual Similarity
@@ -145,7 +148,7 @@ score = sim.similarity(
     "Gömrük bəyannaməsi təqdim edilməlidir",  # AZ
     "Customs declaration must be submitted"     # EN
 )
-# ~0.82
+# cosine similarity (float); depends on the model
 
 scores = sim.pairwise_similarity(
     ["Yük daşınması", "Malların idxalı"],
@@ -157,17 +160,29 @@ scores = sim.pairwise_similarity(
 
 ## Benchmarks
 
-Evaluated on a manually annotated Azerbaijani trade-document corpus (1,200 sentences).
+Results on the small public evaluation set in
+[`benchmarks/eval_data/`](benchmarks/eval_data/), produced by:
 
-| Task | Metric | Score |
-|---|---|---|
-| Tokenization | F1 (token boundary) | 97.3 |
-| Stemming | Accuracy (100 word sample) | 89.1 |
-| Transliteration | Accuracy (Latin->Cyrillic round-trip) | 99.6 |
-| NER (Trade) | F1 (entity-level) | 84.7 |
-| Cross-lingual Similarity | Spearman correlation (STS-AZ) | 0.78 |
+```bash
+PYTHONPATH=src python benchmarks/evaluate.py
+```
 
-*Benchmarks were conducted on an internal evaluation set. We plan to release the annotated dataset in a future version.*
+| Task | Metric | Eval set | Score |
+|---|---|---|---|
+| Tokenization | Token-boundary F1 (exact span) | 20 sentences, 145 gold tokens | 78.3 |
+| Stemming | Exact-match accuracy | 60 inflected words | 71.7 |
+| Transliteration | Latin -> Cyrillic -> Latin round-trip exact match | 437 words | 91.8 |
+| Transliteration | Latin -> Cyrillic vs. official AZ Cyrillic alphabet | 437 words | 76.9 |
+| Transliteration | Official AZ Cyrillic -> Latin | 437 words | 70.7 |
+| NER (Trade) | Entity-level F1, exact span + label (COMPANY, HS_CODE, PORT, COUNTRY) | 25 sentences, 50 gold entities | 82.2 |
+
+Measured with Python 3.13.18. The set was written for this repository, is
+small, and is not an independent corpus: read the scores as a regression
+check, not as a published benchmark. See
+[`benchmarks/eval_data/README.md`](benchmarks/eval_data/README.md) for the
+annotation conventions. Cross-lingual similarity is not evaluated (no public
+Azerbaijani STS set is included); earlier figures from an unreleased internal
+set have been removed.
 
 ---
 
@@ -189,6 +204,9 @@ az-nlp-toolkit/
 ├── data/
 │   ├── stopwords_az.txt
 │   └── cyrillic_map.json
+├── benchmarks/
+│   ├── evaluate.py
+│   └── eval_data/
 ├── tests/
 │   ├── test_tokenizer.py
 │   ├── test_stemmer.py
